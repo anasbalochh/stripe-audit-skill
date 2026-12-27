@@ -1,0 +1,51 @@
+generator client { provider = "prisma-client-js" }
+datasource db { provider = "postgresql"; url = env("DATABASE_URL") }
+
+model Team {
+  id               String    @id @default(cuid())
+  name             String
+  currency         String    @default("usd")
+  plan             String    @default("free")
+  seats            Int       @default(1)
+  paidUntil        DateTime?
+  stripeCustomerId String?   @unique
+  subscriptionId   String?
+  credits          Int       @default(0)
+  usage            Int       @default(0)
+  referredById     String?
+  createdAt        DateTime  @default(now())
+  members          Member[]
+  orders           Order[]
+}
+model Member {
+  id     String @id @default(cuid())
+  teamId String
+  email  String @unique
+  role   String @default("writer")
+  team   Team   @relation(fields: [teamId], references: [id])
+}
+model Order {
+  id            String   @id @default(cuid())
+  teamId        String
+  pack          String
+  credits       Int
+  amount        Int
+  currency      String
+  status        String   @default("open")
+  paymentIntent String?
+  refunded      Int      @default(0)
+  createdAt     DateTime @default(now())
+  team          Team     @relation(fields: [teamId], references: [id])
+}
+model Partner {
+  id        String @id @default(cuid())
+  email     String @unique
+  accountId String
+  owed      Int    @default(0)
+  currency  String @default("usd")
+}
+model StripeEvent {
+  id        String   @id
+  type      String
+  createdAt DateTime @default(now())
+}

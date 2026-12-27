@@ -1,0 +1,14 @@
+{
+  "name": "stripe-audit-skill",
+  "description": "Stripe audit skill for coding agents",
+  "owner": {
+    "name": "Muhammad Anas"
+  },
+  "plugins": [
+    {
+      "name": "stripe-audit",
+      "source": "./",
+      "description": "Find the bugs in a Stripe integration that lose money or give things away"
+    }
+  ]
+}

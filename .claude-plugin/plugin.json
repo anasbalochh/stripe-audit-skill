@@ -1,0 +1,7 @@
+{
+  "name": "stripe-audit",
+  "description": "Find the bugs in a Stripe integration that lose money or give things away",
+  "version": "1.0.0",
+  "author": { "name": "Muhammad Anas" },
+  "license": "MIT"
+}
